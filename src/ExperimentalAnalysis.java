@@ -11,7 +11,7 @@ public class ExperimentalAnalysis {
 
     public static void main(String[] args) throws FileNotFoundException {
         if (args.length != 1) {
-            System.out.println("Usage: java ExperimentalAnalysis <studentID>");
+            System.out.println("Usage: java ExperimentalAnalysis 2615079");
             return;
         }
 

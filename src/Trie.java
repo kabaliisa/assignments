@@ -20,23 +20,54 @@ public class Trie<T> {
 
     // insert(word, value): insert word in trie with value
     public void insert(String word, T value) {
-	// TODO: implement insert(word, value)
+        TrieNode<T> current = root;
+
+        for (int i = 0; i < word.length(); i++) {
+            current = current.addChild(word.charAt(i));
+        }
+
+        current.setWord(true);
+        current.setValue(value);
     }
 
     // search(key): find node for given key
     public TrieNode<T> search(String key) {
-	// TODO: implement search(key)
+        TrieNode<T> current = root;
+
+        for (int i = 0; i < key.length(); i++) {
+            current = current.getChild(key.charAt(i));
+            if (current == null) {
+                return null;
+            }
+        }
+
+        return current;
     }
 
     // contains(word): return true if word exists in trie, false
     // otherwise
     public boolean contains(String word) {
-	// TODO: implement contains(word)
+        TrieNode<T> node = search(word);
+        return node != null && node.isWord();
     }
 
     // remove(word): remove word from trie, return true if word
     // existed, false otherwise
     public boolean remove(String word) {
-	// TODO: implement remove(word)
+        TrieNode<T> node = search(word);
+        if (node == null || !node.isWord()) {
+            return false;
+        }
+
+        node.setWord(false);
+        node.setValue(null);
+
+        while (node != root && !node.isWord() && !node.hasChildren()) {
+            TrieNode<T> parent = node.getParent();
+            parent.removeChild(node.getKey());
+            node = parent;
+        }
+
+        return true;
     }
 }
